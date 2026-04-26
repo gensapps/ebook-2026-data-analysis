@@ -1,0 +1,9 @@
+
+[1] 와 이거 진짜 가성비 미쳤네요. 배송도 빨랐고 음질도 가격대비 최고.
+    → {'sentiment': 'positive', 'praise': ['가성비', '배송', '음질'], 'complaint': [], 'stars': 5}
+
+[2] 노이즈 캔슬링이 기대만큼 안 되네요. 환불 신청함.
+    → {'sentiment': 'negative', 'praise': [], 'complaint': ['노이즈 캔슬링', '환불'], 'stars': 1}
+
+[3] 디자인은 예쁜데 배터리가 너무 빨리 닳아요.
+    → {'sentiment': 'negative', 'praise': ['디자인'], 'complaint': ['배터리'], 'stars': 2}

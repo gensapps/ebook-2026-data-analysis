@@ -1,0 +1,41 @@
+=== 원본 ===
+  title price_str category  review
+0  이어폰A   12,800원      NaN   120.0
+1  이어폰B   29,900원      오디오     NaN
+2   NaN       NaN       입력    30.0
+3  마우스A    8,900원       입력     NaN
+4  이어폰A   12,800원      NaN   120.0
+
+=== 결측치 현황 ===
+title        1
+price_str    1
+category     2
+review       2
+dtype: int64
+
+=== 결측치 처리 후 ===
+  title price_str category  review
+0  이어폰A   12,800원       기타   120.0
+1  이어폰B   29,900원      오디오     0.0
+3  마우스A    8,900원       입력     0.0
+4  이어폰A   12,800원       기타   120.0
+
+=== 중복 제거 후 (title 기준) ===
+  title price_str category  review
+0  이어폰A   12,800원       기타   120.0
+1  이어폰B   29,900원      오디오     0.0
+3  마우스A    8,900원       입력     0.0
+
+=== 숫자 변환 후 ===
+  title  price category  review
+0  이어폰A  12800       기타   120.0
+1  이어폰B  29900      오디오     0.0
+3  마우스A   8900       입력     0.0
+
+dtypes:
+title            str
+price_str        str
+category         str
+review       float64
+price          int64
+dtype: object

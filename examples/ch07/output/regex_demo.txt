@@ -1,0 +1,14 @@
+원문:
+문의는 help@company.co.kr 또는 support@foo.kr 로 보내 주세요. 전화는 02-1234-5678 이나 010-9876-5432 가능합니다. 가격은 ₩12,800 ~ ₩45,000 사이입니다. 해시태그: #데이터분석 #AI #파이썬  URL: https://example.com/docs/intro
+------------------------------------------------------------
+emails  : ['help@company.co.kr', 'support@foo.kr']
+phones  : ['02-1234-5678', '010-9876-5432']
+prices  : ['₩12,800', '₩45,000']
+tags    : ['#데이터분석', '#AI', '#파이썬']
+urls    : ['https://example.com/docs/intro']
+
+[DataFrame 적용 예]
+         email     domain
+0    a@foo.com    foo.com
+1  b@bar.co.kr  bar.co.kr
+2     c@baz.kr     baz.kr

@@ -1,0 +1,20 @@
+리뷰: 배송도 빠르고 음질도 가격 대비 좋아요. 다만 케이스가 싼티남.
+
+{
+  "sentiment": "positive",
+  "score": 0.6,
+  "aspects": {
+    "delivery": "positive",
+    "quality": "positive",
+    "price": "positive",
+    "service": "not_mentioned"
+  },
+  "praise": [
+    "배송 빠름",
+    "음질 좋음",
+    "가격 대비 좋음"
+  ],
+  "complaint": [
+    "케이스 싼티남"
+  ]
+}

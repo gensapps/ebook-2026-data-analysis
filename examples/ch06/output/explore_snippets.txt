@@ -1,0 +1,94 @@
+1) shape       : (5, 5)
+2) head()      :
+   name  price  qty  rating category
+0  이어폰A  12800    3     4.5      오디오
+1  이어폰B  29900    1     4.2      오디오
+2  키보드A  59000    2     4.8       입력
+3  마우스A   8900    5     3.9       입력
+4  스피커A  49800    1     4.6      오디오
+3) tail()      :
+   name  price  qty  rating category
+0  이어폰A  12800    3     4.5      오디오
+1  이어폰B  29900    1     4.2      오디오
+2  키보드A  59000    2     4.8       입력
+3  마우스A   8900    5     3.9       입력
+4  스피커A  49800    1     4.6      오디오
+4) info()      :
+<class 'pandas.DataFrame'>
+RangeIndex: 5 entries, 0 to 4
+Data columns (total 5 columns):
+ #   Column    Non-Null Count  Dtype  
+---  ------    --------------  -----  
+ 0   name      5 non-null      str    
+ 1   price     5 non-null      int64  
+ 2   qty       5 non-null      int64  
+ 3   rating    5 non-null      float64
+ 4   category  5 non-null      str    
+dtypes: float64(1), int64(2), str(2)
+memory usage: 332.0 bytes
+5) describe()  :
+              price      qty    rating
+count      5.000000  5.00000  5.000000
+mean   32080.000000  2.40000  4.400000
+std    22093.370046  1.67332  0.353553
+min     8900.000000  1.00000  3.900000
+25%    12800.000000  1.00000  4.200000
+50%    29900.000000  2.00000  4.500000
+75%    49800.000000  3.00000  4.600000
+max    59000.000000  5.00000  4.800000
+6) dtypes      :
+name            str
+price         int64
+qty           int64
+rating      float64
+category        str
+dtype: object
+7) isna().sum():
+name        0
+price       0
+qty         0
+rating      0
+category    0
+dtype: int64
+
+[컬럼 선택]
+df['name']:
+ 0    이어폰A
+1    이어폰B
+2    키보드A
+3    마우스A
+4    스피커A
+Name: name, dtype: str
+
+df[['name','price']]:
+    name  price
+0  이어폰A  12800
+1  이어폰B  29900
+2  키보드A  59000
+3  마우스A   8900
+4  스피커A  49800
+
+[loc vs iloc]
+df.loc[0, 'name'] : 이어폰A
+df.iloc[0, 0]     : 이어폰A
+df.loc[0:2]       :
+    name  price  qty  rating category
+0  이어폰A  12800    3     4.5      오디오
+1  이어폰B  29900    1     4.2      오디오
+2  키보드A  59000    2     4.8       입력
+df.iloc[0:2]      :
+    name  price  qty  rating category
+0  이어폰A  12800    3     4.5      오디오
+1  이어폰B  29900    1     4.2      오디오
+
+[불리언 필터]
+평점 4.5 이상:
+    name  price  qty  rating category
+0  이어폰A  12800    3     4.5      오디오
+2  키보드A  59000    2     4.8       입력
+4  스피커A  49800    1     4.6      오디오
+
+[query]
+4.5+ & 3만원 미만:
+    name  price  qty  rating category
+0  이어폰A  12800    3     4.5      오디오

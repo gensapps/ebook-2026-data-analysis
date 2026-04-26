@@ -1,0 +1,75 @@
+=== 구조 ===
+shape : (1000, 4)
+dtypes:
+title       str
+price       str
+rating    int64
+link        str
+dtype: object
+
+=== head ===
+                                   title  ...                                               link
+0                   A Light in the Attic  ...  https://books.toscrape.com/catalogue/a-light-i...
+1                     Tipping the Velvet  ...  https://books.toscrape.com/catalogue/tipping-t...
+2                             Soumission  ...  https://books.toscrape.com/catalogue/soumissio...
+3                          Sharp Objects  ...  https://books.toscrape.com/catalogue/sharp-obj...
+4  Sapiens: A Brief History of Humankind  ...  https://books.toscrape.com/catalogue/sapiens-a...
+
+[5 rows x 4 columns]
+
+=== 결측치 ===
+title     0
+price     0
+rating    0
+link      0
+dtype: int64
+
+=== 평점 분포 ===
+rating
+1    226
+2    196
+3    203
+4    179
+5    196
+Name: count, dtype: int64
+
+=== 가격 분포 요약 ===
+count    1000.00
+mean       35.07
+std        14.45
+min        10.00
+25%        22.11
+50%        35.98
+75%        47.46
+max        59.99
+Name: price_num, dtype: float64
+
+=== Q1. 평점 5점 책들의 평균 가격 ===
+£35.37
+
+=== Q2. 평점별 가격 요약 (count / mean / min / max) ===
+        count   mean    min    max
+rating                            
+1         226  34.56  10.40  59.64
+2         196  34.81  10.02  59.95
+3         203  34.69  10.16  59.99
+4         179  36.09  10.01  59.45
+5         196  35.37  10.00  59.92
+
+=== Q3. 가격 상위 10권 ===
+                                                                                    title   price  rating
+                                                       The Perfect Play (Play by Play #1) Â£59.99       3
+                                                        Last One Home (New Beginnings #1) Â£59.98       3
+                                                         Civilization and Its Discontents Â£59.95       2
+                                                           The Barefoot Contessa Cookbook Â£59.92       5
+                                                                The Diary of a Young Girl Â£59.90       3
+                                     The Bone Hunters (Lexy Vaughan & Steven Macaulay #2) Â£59.71       3
+Thomas Jefferson and the Tripoli Pirates: The Forgotten War That Changed American History Â£59.64       1
+                                                            Boar Island (Anna Pigeon #19) Â£59.48       3
+                                                                The Improbability of Love Â£59.45       1
+                          The Man Who Mistook His Wife for a Hat and Other Clinical Tales Â£59.45       4
+
+=== Q4. 평점-가격 상관계수 ===
+           rating  price_num
+rating      1.000      0.028
+price_num   0.028      1.000
