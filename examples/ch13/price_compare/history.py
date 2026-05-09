@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 
-HIST_DIR = Path("data/history")
+HIST_DIR = Path(__file__).resolve().parent / "data" / "history"
 
 
 def save_snapshot(df: pd.DataFrame, ts: str | None = None) -> Path:

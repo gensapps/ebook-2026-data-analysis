@@ -30,7 +30,7 @@ python ch07/batch_analyze.py
 python ch07/classify_single.py
 python ch07/classify_multi.py
 
-# 워드클라우드 (이전 출력 결과를 쓰거나 기본 예제로)
+# 워드클라우드 → ch07/output/wc_positive.png 생성
 python ch07/wordcloud_demo.py
 ```
 

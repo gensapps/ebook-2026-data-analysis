@@ -24,9 +24,11 @@ def main() -> int:
     ax.set_ylabel("방문자")
     ax.grid(alpha=0.3)
 
-    out = "first_chart.png"
+    out_dir = Path(__file__).parent / "output"
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / "first_chart.png"
     fig.savefig(out, dpi=150, bbox_inches="tight")
-    print(f"saved: {Path(out).resolve()}")
+    print(f"saved: {out.resolve()}")
     return 0
 
 

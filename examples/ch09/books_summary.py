@@ -16,10 +16,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.fontconf import setup_korean_font  # noqa: E402
 
 
+DEFAULT_CSV = Path(__file__).resolve().parent.parent / "ch04" / "output" / "books.csv"
+DEFAULT_OUT = Path(__file__).parent / "output" / "books_summary.png"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", default="books.csv")
-    parser.add_argument("--out", default="books_summary.png")
+    parser.add_argument("--csv", default=str(DEFAULT_CSV), help="입력 CSV (기본: ch04/output/books.csv)")
+    parser.add_argument("--out", default=str(DEFAULT_OUT), help="출력 PNG (기본: ch09/output/books_summary.png)")
     args = parser.parse_args()
 
     csv_path = Path(args.csv)
@@ -27,12 +31,11 @@ def main() -> int:
         print(f"[!] {csv_path} 가 없습니다. 먼저 `python ch04/scraper.py` 실행.")
         return 1
 
-    setup_korean_font()
-
     import matplotlib.pyplot as plt
     import seaborn as sns
 
     sns.set_theme(style="whitegrid")
+    setup_korean_font()  # seaborn 테마가 폰트를 덮어써서, 그 뒤에 한글 폰트 재적용
 
     df = pd.read_csv(csv_path, encoding="utf-8-sig")
     # "Â£51.77" → 숫자·점만 남기기 (Â는 UTF-8 인코딩 아티팩트)
@@ -67,6 +70,7 @@ def main() -> int:
     plt.tight_layout()
 
     out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=180, bbox_inches="tight")
     print(f"saved: {out.resolve()}")
     return 0

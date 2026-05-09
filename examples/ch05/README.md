@@ -7,7 +7,8 @@
 | 파일 | 본문 섹션 | 설명 |
 |------|-----------|------|
 | `naver_stock.py` | 3.3 | 네이버 증권 삼성전자 일별시세 (정적 + EUC-KR) |
-| `coupang_playwright.py` | 4.4 | Playwright 로 쿠팡 검색 (동적) |
+| `coupang_playwright.py` | 4.4 | Playwright 로 쿠팡 검색 (동적, stealth 패치) |
+| `coupang_patchright.py` | 4.4 부록 | **patchright** 기반 Akamai 우회 강화판 — Playwright stealth 만으로 차단될 때 |
 | `coupang_selenium.py` | 4.5 | Selenium 대안 |
 | `step01_login_save.py` | 5.4 | 로그인 후 세션 JSON 저장 (수동 인증 대응) |
 | `step02_use_auth.py` | 5.4 | 저장된 세션으로 재접속 |
@@ -18,6 +19,9 @@
 ```bash
 pip install -r ../requirements.txt
 playwright install chromium    # Playwright 예제 1회만
+
+# coupang_patchright.py 만 별도 패키지가 필요합니다 (선택)
+pip install patchright         # 시스템 Chrome 사용, 별도 chromium 설치는 불요
 ```
 
 ## 실행
@@ -28,6 +32,10 @@ python ch05/naver_stock.py
 
 # 쿠팡 (Playwright) — 키 불필요, 하지만 사이트 정책상 실패 가능
 python ch05/coupang_playwright.py --keyword "무선 이어폰"
+
+# 쿠팡 (patchright) — 위 스크립트가 Akamai 차단으로 실패할 때 시도
+#   ./.cp_user_data/ 에 쿠키·세션 자동 저장 → 다음 실행부터 더 안정적
+python ch05/coupang_patchright.py --keyword "무선 이어폰"
 
 # 로그인 저장 → 재사용 패턴 (데모용, example.com을 대상으로)
 python ch05/step01_login_save.py --help

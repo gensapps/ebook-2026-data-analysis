@@ -13,9 +13,12 @@ import pandas as pd
 import streamlit as st
 
 
+DEFAULT_CSV = Path(__file__).resolve().parent.parent / "ch04" / "output" / "books.csv"
+
+
 @st.cache_data
 def load_data() -> pd.DataFrame:
-    csv = Path("books.csv")
+    csv = DEFAULT_CSV
     if csv.exists():
         df = pd.read_csv(csv, encoding="utf-8-sig")
         if "price" in df.columns:

@@ -11,9 +11,12 @@ import plotly.express as px
 import streamlit as st
 
 
+DEFAULT_CSV = Path(__file__).resolve().parent.parent / "ch04" / "output" / "books.csv"
+
+
 @st.cache_data
 def load_data() -> pd.DataFrame:
-    csv = Path("books.csv")
+    csv = DEFAULT_CSV
     if csv.exists():
         df = pd.read_csv(csv, encoding="utf-8-sig")
         # "Â£51.77" → 숫자·점만 남기기 (Â는 UTF-8 인코딩 아티팩트)

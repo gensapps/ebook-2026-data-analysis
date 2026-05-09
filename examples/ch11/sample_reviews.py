@@ -42,7 +42,9 @@ def make_sample(n: int = 120, seed: int = 42) -> pd.DataFrame:
 
 def main() -> int:
     df = make_sample()
-    out = Path("sample_reviews.csv")
+    out_dir = Path(__file__).parent / "output"
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / "sample_reviews.csv"
     df.to_csv(out, index=False, encoding="utf-8-sig")
     print(f"샘플 {len(df)}건 저장: {out.resolve()}")
     print(df.head())

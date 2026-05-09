@@ -81,6 +81,8 @@ examples/
 └── ch14/review_sentiment/    # 프로젝트2: 리뷰 감성분석 대시보드
 ```
 
+각 챕터 스크립트가 만들어내는 산출물(`*.png`, `*.csv` 등)은 그 챕터의 **`output/`** 하위에 떨어집니다. 자기 완결형 프로젝트(ch13/ch14) 는 자체 `data/`, `cache/`, `output/` 구조를 갖습니다. 모든 산출물은 본문 학습 결과 비교용으로 리포에 함께 커밋되어 있습니다.
+
 ---
 
 ## 3. 챕터별 목적 요약
@@ -91,7 +93,7 @@ examples/
 | `ch03/` | F12 개발자 도구 실습 (브라우저만) | 없음 |
 | `ch04/` | 정적 페이지 스크래핑 | 없음 |
 | `ch05/` | 실전 스크래핑 (로그인·동적) | 없음 (로그인 예제는 샘플 계정) |
-| `ch06/` | pandas 탐색 | 없음 (Ch.4 결과 `books.csv` 재사용) |
+| `ch06/` | pandas 탐색 | 없음 (Ch.4 결과 `ch04/output/books.csv` 재사용) |
 | `ch07/` | LLM으로 리뷰 분석 | `OPENAI_API_KEY` |
 | `ch08/` | 공공/네이버/카카오/기상청 API | `PUBLIC_DATA_KEY_DECODED`, `NAVER_CLIENT_ID/SECRET`, `KAKAO_REST_API_KEY` |
 | `ch09/` | 정적 차트 | 없음 |

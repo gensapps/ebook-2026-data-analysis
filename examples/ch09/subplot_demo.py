@@ -54,9 +54,11 @@ def main() -> int:
     plt.suptitle("데이터 한눈에 보기", fontsize=14)
     plt.tight_layout()
 
-    out = "subplot_demo.png"
+    out_dir = Path(__file__).parent / "output"
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / "subplot_demo.png"
     fig.savefig(out, dpi=150, bbox_inches="tight")
-    print(f"saved: {Path(out).resolve()}")
+    print(f"saved: {out.resolve()}")
     return 0
 
 

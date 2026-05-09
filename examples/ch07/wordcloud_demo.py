@@ -78,9 +78,11 @@ def main() -> int:
     fig, ax = plt.subplots(figsize=(12, 7))
     ax.imshow(wc, interpolation="bilinear")
     ax.axis("off")
-    out = "wc_positive.png"
+    out_dir = Path(__file__).parent / "output"
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / "wc_positive.png"
     fig.savefig(out, dpi=150, bbox_inches="tight")
-    print(f"저장 완료: {Path(out).resolve()}")
+    print(f"저장 완료: {out.resolve()}")
     return 0
 
 

@@ -28,7 +28,9 @@ python ch04/step02_parse.py
 python ch04/scraper.py
 ```
 
-`scraper.py` 실행 시 현재 작업 디렉토리에 **`books.csv`** 가 만들어집니다. 이 파일은 Ch.6/9/10 에서 재사용됩니다.
+`scraper.py` 실행 시 **`ch04/output/books.csv`** 가 만들어집니다. 이 파일은 Ch.6/9/10 의 스크립트가 자동으로 같은 경로를 참조합니다 (별도 옵션 불필요).
+
+> 출력 경로를 바꾸려면 `python ch04/scraper.py --out 경로/파일.csv` 형태로 지정하세요.
 
 ## 필요한 키
 

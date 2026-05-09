@@ -31,7 +31,7 @@ REVIEWS = [
     "가격 대비 정말 훌륭한 제품입니다.",
 ]
 
-CACHE_DIR = Path("cache_llm")
+CACHE_DIR = Path(__file__).resolve().parent / "cache_llm"
 
 
 def cache_path(text: str) -> Path:

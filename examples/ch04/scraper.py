@@ -96,10 +96,13 @@ def scrape(max_pages: int, out_path: Path) -> int:
     return 0
 
 
+DEFAULT_OUT = Path(__file__).parent / "output" / "books.csv"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="books.toscrape.com 스크래퍼")
     parser.add_argument("--pages", type=int, default=50, help="수집 페이지 수 (기본 50 = 1000권)")
-    parser.add_argument("--out", type=str, default="books.csv", help="출력 CSV 경로")
+    parser.add_argument("--out", type=str, default=str(DEFAULT_OUT), help="출력 CSV 경로 (기본: ch04/output/books.csv)")
     args = parser.parse_args()
 
     return scrape(max_pages=args.pages, out_path=Path(args.out))

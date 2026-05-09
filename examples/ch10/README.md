@@ -13,13 +13,13 @@
 
 ## 사전
 
-Ch.4 의 `books.csv` 필요. 먼저 `python ch04/scraper.py` 로 생성하세요.
+Ch.4 의 `ch04/output/books.csv` 필요. 먼저 `python ch04/scraper.py` 로 생성하세요. 모든 스크립트가 자동으로 같은 경로를 참조하며, 파일이 없으면 샘플 데이터로 자동 대체됩니다.
 
 ## 실행
 
 ```bash
-# Plotly 먼저
-python ch10/first_plotly.py --csv books.csv
+# Plotly (브라우저 자동 오픈, --out 으로 HTML 저장 가능)
+python ch10/first_plotly.py
 
 # Streamlit (포트 8501)
 streamlit run ch10/streamlit_hello.py

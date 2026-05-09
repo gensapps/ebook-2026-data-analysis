@@ -23,7 +23,7 @@
 ## 실행 순서
 
 ```bash
-# 1) 샘플 생성
+# 1) 샘플 생성 → ch11/output/sample_reviews.csv
 python ch11/sample_reviews.py
 
 # 2) 분석 시연

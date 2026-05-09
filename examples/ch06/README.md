@@ -13,12 +13,14 @@
 
 ## 사전 준비
 
-**`books.csv`** 파일이 필요합니다. Ch.4 의 스크래퍼를 먼저 실행하세요.
+**`ch04/output/books.csv`** 파일이 필요합니다. Ch.4 의 스크래퍼를 먼저 실행하세요.
 
 ```bash
-python ch04/scraper.py --out books.csv
-python ch06/analyze_books.py
+python ch04/scraper.py            # → ch04/output/books.csv 생성
+python ch06/analyze_books.py      # ch04/output/books.csv 자동 참조
 ```
+
+다른 CSV로 분석하려면 `--csv 경로/파일.csv` 옵션을 사용하세요.
 
 ## 필요한 키
 

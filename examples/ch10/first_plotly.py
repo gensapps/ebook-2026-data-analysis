@@ -30,9 +30,12 @@ def load_or_sample(csv: Path) -> pd.DataFrame:
     })
 
 
+DEFAULT_CSV = Path(__file__).resolve().parent.parent / "ch04" / "output" / "books.csv"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", default="books.csv")
+    parser.add_argument("--csv", default=str(DEFAULT_CSV), help="입력 CSV (기본: ch04/output/books.csv)")
     parser.add_argument("--out", default=None, help="HTML로 저장할 경로 (옵션)")
     args = parser.parse_args()
 

@@ -20,9 +20,12 @@ from pathlib import Path
 import pandas as pd
 
 
+DEFAULT_CSV = Path(__file__).resolve().parent.parent / "ch04" / "output" / "books.csv"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="books.csv 탐색·분석")
-    parser.add_argument("--csv", default="books.csv", help="books.csv 경로")
+    parser.add_argument("--csv", default=str(DEFAULT_CSV), help="books.csv 경로 (기본: ch04/output/books.csv)")
     args = parser.parse_args()
 
     csv_path = Path(args.csv)

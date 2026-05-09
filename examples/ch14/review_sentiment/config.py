@@ -13,10 +13,15 @@ DEFAULT_MODEL = "gpt-4o-mini"
 DEFAULT_MODEL_CLAUDE = "claude-haiku-4-5-20251001"
 BATCH_SIZE = 10
 
-DATA_DIR = Path("data")
-CACHE_DIR = Path("cache")
+PROJECT_DIR = Path(__file__).resolve().parent
+DATA_DIR = PROJECT_DIR / "data"
+CACHE_DIR = PROJECT_DIR / "cache"
+OUTPUT_DIR = PROJECT_DIR / "output"
 RAW_CSV = DATA_DIR / "reviews_raw.csv"
 ANALYZED_CSV = CACHE_DIR / "analyzed_reviews.csv"
+DATA_DIR.mkdir(exist_ok=True)
+CACHE_DIR.mkdir(exist_ok=True)
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 SYSTEM_PROMPT = (
     "너는 한국어 쇼핑 리뷰 분석가다. 응답은 JSON만 반환한다. "
